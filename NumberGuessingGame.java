@@ -1,5 +1,6 @@
 import java.util.Random;
 import java.util.Scanner;
+import java.util.InputMismatchException;
 
 public class NumberGuessingGame {
 
@@ -18,15 +19,17 @@ public class NumberGuessingGame {
 
             System.out.print("\nEnter your guess: ");
 
-            if (!sc.hasNextInt()) {
+          int guess;
+            
+            try {
+                guess = sc.nextInt();
+            } catch (InputMismatchException e) {
                 System.out.println("Invalid input! Enter a whole number.");
                 sc.next();
                 continue;
             }
 
-            int guess = sc.nextInt();
-
-            if (guess < 1 || guess > 100) {
+           if (guess < 1 || guess > 100) {
                 System.out.println("Please enter a number between 1 and 100.");
                 continue;
             }
